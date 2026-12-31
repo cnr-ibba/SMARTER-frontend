@@ -88,7 +88,9 @@
             </mat-panel-title>
           </mat-expansion-panel-header>
           <div *ngFor="let item of sample.phenotype | keyvalue">
-            <mat-list-item role="listitem">{{ item.key | titlecase }}: {{ item.value }}</mat-list-item>
+            <mat-list-item role="listitem" class="phenotype-value">
+              {{ item.key | titlecase }}: {{ formatPhenotypeValue(item.value) }}
+            </mat-list-item>
           </div>
         </mat-expansion-panel>
 
