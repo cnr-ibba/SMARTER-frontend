@@ -66,6 +66,38 @@ describe('SampleDetailComponent', () => {
     expect(component).toBeTruthy();
   });
 
+  it('should display phenotype dates in order without shifting the UTC day', () => {
+    component.sample = {
+      ...sample,
+      phenotype: {
+        date_of_control: [
+          { $date: '2020-10-13T22:00:00Z' },
+          { $date: '2019-07-02T22:00:00Z' }
+        ],
+        lactation_number: [5, 4],
+        count: 0
+      }
+    };
+    fixture.detectChanges();
+
+    const text = fixture.nativeElement.textContent;
+    expect(text).toContain('2020-10-13, 2019-07-02');
+    expect(text).toContain('5, 4');
+    expect(text).toContain('Count: 0');
+    expect(text).not.toContain('[object Object]');
+  });
+
+  it('should keep unparseable dates and handle an empty list', () => {
+    component.sample = {
+      ...sample,
+      phenotype: { day: { $date: 'unknown' }, dates: [] }
+    };
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.textContent).toContain('Day: unknown');
+    expect(component.formatPhenotypeValue([])).toBe('');
+  });
+
   describe('ngOnInit', () => {
     it('should get sample data', () => {
       component.ngOnInit();
