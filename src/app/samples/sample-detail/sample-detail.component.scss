@@ -5,3 +5,9 @@
 .subitem {
   margin-left: 30px;
 }
+
+mat-list-item.phenotype-value {
+  height: auto;
+  padding: 14px 0;
+  overflow-wrap: anywhere;
+}
